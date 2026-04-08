@@ -1,0 +1,36 @@
+/* pages/ScheduleReminder.css */
+
+.reminder-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+  background: var(--bg-card);
+  margin-bottom: 8px;
+  transition: all var(--transition);
+}
+.reminder-card.today  { border-color: var(--warning); background: var(--warning-light); }
+.reminder-card.urgent { border-color: var(--danger);  background: var(--danger-light); }
+.reminder-card.past   { opacity: 0.5; }
+
+.reminder-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-light);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.reminder-card.today .reminder-icon  { background: var(--warning-light); color: var(--warning); }
+.reminder-card.urgent .reminder-icon { background: var(--danger-light);  color: var(--danger); }
+
+.reminder-body { flex: 1; min-width: 0; }
+.reminder-title { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.reminder-meta  { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.reminder-note  { font-size: 12px; color: var(--text-secondary); margin-top: 4px; font-style: italic; }

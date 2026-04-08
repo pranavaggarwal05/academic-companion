@@ -1,0 +1,67 @@
+/* pages/BudgetPlanner.css */
+
+.budget-stat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  font-size: 22px;
+}
+.income-stat  { color: var(--success); }
+.expense-stat { color: var(--danger); }
+.balance-pos  { color: var(--success); }
+.balance-neg  { color: var(--danger); }
+
+.budget-stat-label { font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
+.budget-stat-value { font-size: 20px; font-weight: 800; color: var(--text-primary); line-height: 1.2; }
+
+.type-toggle { display: flex; gap: 6px; }
+.toggle-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.income-active  { background: var(--success-light); color: var(--success); border-color: var(--success); }
+.expense-active { background: var(--danger-light);  color: var(--danger);  border-color: var(--danger); }
+
+.transactions-list { display: flex; flex-direction: column; gap: 8px; max-height: 400px; overflow-y: auto; }
+.transaction-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-base);
+}
+.tx-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.tx-icon.income   { background: var(--success-light); color: var(--success); }
+.tx-icon.expenses { background: var(--danger-light);  color: var(--danger); }
+.tx-body { flex: 1; min-width: 0; }
+.tx-desc { font-size: 13px; font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tx-meta { font-size: 11px; color: var(--text-muted); }
+.tx-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.tx-amount { font-size: 13px; font-weight: 700; }
+.tx-amount.income   { color: var(--success); }
+.tx-amount.expenses { color: var(--danger); }

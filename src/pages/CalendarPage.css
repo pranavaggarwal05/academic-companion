@@ -1,0 +1,88 @@
+/* pages/CalendarPage.css */
+
+.calendar-layout {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 20px;
+  align-items: start;
+}
+
+.calendar-card { padding: 20px; }
+
+.cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.cal-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.cal-day-name {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding: 6px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.cal-cell {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background var(--transition);
+  position: relative;
+  gap: 2px;
+}
+.cal-cell:hover { background: var(--accent-light); }
+.cal-cell.today { background: var(--accent-light); }
+.cal-cell.today .cal-date { color: var(--accent); font-weight: 700; }
+.cal-cell.selected { background: var(--accent); }
+.cal-cell.selected .cal-date { color: white; }
+.cal-cell.has-events .event-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.cal-cell.selected .event-dot { background: white; }
+.cal-date { font-size: 13px; font-weight: 500; color: var(--text-primary); }
+
+/* Events panel */
+.events-panel { padding: 20px; }
+
+.event-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.event-item:last-child { border-bottom: none; }
+.event-bullet { color: var(--accent); font-size: 18px; line-height: 1; }
+
+.event-date-pill {
+  font-size: 10px;
+  font-weight: 700;
+  background: var(--accent-light);
+  color: var(--accent);
+  padding: 2px 6px;
+  border-radius: 100px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .calendar-layout { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,65 @@
+/* pages/GoalTracker.css */
+
+.filter-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.filter-tab {
+  padding: 7px 14px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.filter-tab.active { background: var(--accent); color: white; border-color: var(--accent); }
+
+.goal-progress-card { padding: 18px; }
+
+.type-selector { display: flex; gap: 4px; }
+.type-btn {
+  padding: 7px 12px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+  background: var(--bg-base);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+.type-btn.active { background: var(--accent-light); color: var(--accent); border-color: var(--accent); }
+
+.goal-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--border);
+}
+.goal-item.goal-short { border-left-color: var(--accent); }
+.goal-item.goal-long  { border-left-color: var(--warning); }
+.goal-item.goal-done  { opacity: 0.6; border-left-color: var(--success); }
+
+.goal-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  flex-shrink: 0;
+  color: white;
+}
+.goal-check.checked { background: var(--success); border-color: var(--success); }
+
+.goal-content { flex: 1; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.goal-text { font-size: 13px; color: var(--text-primary); flex: 1; }
+.goal-text.done { text-decoration: line-through; color: var(--text-muted); }

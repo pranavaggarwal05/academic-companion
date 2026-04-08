@@ -1,0 +1,45 @@
+/* pages/ExamTracker.css */
+
+.filter-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.filter-tab {
+  padding: 7px 14px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.filter-tab.active { background: var(--accent); color: white; border-color: var(--accent); }
+
+.exam-stat {
+  text-align: center;
+  padding: 14px;
+}
+.exam-stat-value { font-size: 26px; font-weight: 800; color: var(--text-primary); line-height: 1; }
+.exam-stat-label { font-size: 11px; color: var(--text-muted); margin-top: 2px; font-weight: 600; text-transform: uppercase; }
+.exam-stat--warning .exam-stat-value { color: var(--warning); }
+.exam-stat--success .exam-stat-value { color: var(--success); }
+.exam-stat--danger  .exam-stat-value { color: var(--danger); }
+
+.exam-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--border);
+  transition: all var(--transition);
+}
+.exam-item--urgent, .exam-item--today   { border-left-color: var(--warning); background: var(--warning-light); }
+.exam-item--overdue                      { border-left-color: var(--danger);  background: var(--danger-light); }
+.exam-item--done                         { opacity: 0.6; border-left-color: var(--success); }
+
+.exam-item-main { flex: 1; min-width: 0; }
+.exam-item-header { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 5px; }
+.exam-subject { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+.exam-deadline { font-size: 12px; color: var(--text-secondary); }
+.exam-notes { font-size: 11px; color: var(--text-muted); margin-top: 4px; font-style: italic; }
+.exam-item-actions { display: flex; gap: 4px; flex-shrink: 0; }

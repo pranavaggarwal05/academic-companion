@@ -1,0 +1,91 @@
+/* pages/TodoList.css */
+
+.filter-tabs {
+  display: flex;
+  gap: 6px;
+}
+.filter-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.filter-tab.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+.tab-count {
+  background: rgba(255,255,255,0.2);
+  border-radius: 100px;
+  padding: 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.filter-tab:not(.active) .tab-count {
+  background: var(--bg-base);
+  color: var(--text-muted);
+}
+
+.todo-list { display: flex; flex-direction: column; gap: 8px; }
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  transition: all var(--transition);
+}
+.todo-item--done { opacity: 0.65; }
+
+.todo-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  flex-shrink: 0;
+  color: white;
+}
+.todo-check.checked {
+  background: var(--success);
+  border-color: var(--success);
+}
+
+.todo-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.todo-text {
+  font-size: 13px;
+  color: var(--text-primary);
+  flex: 1;
+}
+.todo-text.done {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.todo-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
